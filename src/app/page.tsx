@@ -1,69 +1,217 @@
 import Image from "next/image";
+import Link from "next/link";
+import { SiteFooter, SiteHeader } from "./components/SiteShell";
+import { Testimonials } from "./components/Testimonials";
+
+const categories = [
+  {
+    title: "Dogs",
+    cta: "Explore Dog",
+    description: "Good dogs. Great taste.",
+    href: "/dogs",
+    image: "/images/Maltipoo_puppy_with_background_b64abaeb.png",
+    imagePosition: "center",
+    number: "01",
+  },
+  {
+    title: "Kittens",
+    cta: "Explore Kittens",
+    description: "Their world. Their rules.",
+    href: "/kittens",
+    image: "/images/Generate_little_cat_background_12180b0b.png",
+    imagePosition: "center",
+    number: "02",
+  },
+  {
+    title: "Pet food",
+    cta: "Explore Pet Food",
+    description: "A little nourishment, a lot of love.",
+    href: "/pet-food",
+    image: "/images/3ceb17be8469a0840991d6d656feac4a.jpg",
+    imagePosition: "center",
+    number: "03",
+  },
+  {
+    title: "Accessories",
+    cta: "Explore Accessories",
+    description: "Everyday things, made special.",
+    href: "/accessories",
+    image: "/images/a612d1768b791848b1ce8dbeb4b4d648.jpg",
+    imagePosition: "center",
+    number: "04",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <SiteHeader />
+      <main>
+        <section className="hero">
+          <div className="hero-copy" data-reveal="left">
+            <p className="eyebrow">GS PET STORE · CHANDIGARH</p>
+            <h1>
+              For their
+              <br />
+              <em>very best life.</em>
+            </h1>
+            <p className="hero-description">
+              Explore puppies, kittens, quality pet food and accessories at GS
+              Pet Store in Chandigarh, backed by 15 years of experience.
+            </p>
+            <div className="hero-actions">
+              <Link
+                className="button button-primary hero-button"
+                href="#explore"
+              >
+                Explore our store <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="button hero-button-secondary" href="/dogs">
+                Meet our puppies <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+            <p className="hero-note">
+              <strong>15 years</strong> of pet care
+              <span aria-hidden="true">·</span>
+              Chandigarh, Punjab
+            </p>
+          </div>
+          <div className="hero-visual" data-reveal="right">
+            <div className="hero-photo">
+              <Image
+                src="/images/hero1.png"
+                alt="A white cat cuddles a fluffy puppy outdoors"
+                fill
+                priority
+                sizes="(max-width: 760px) 100vw, 52vw"
+                className="hero-image"
+              />
+            </div>
+            <span className="image-note">
+              Puppies <span aria-hidden="true">·</span> Kittens{" "}
+              <span aria-hidden="true">·</span> Pet essentials
+            </span>
+          </div>
+        </section>
+
+        <section className="explore-section" id="explore">
+          <div className="section-heading" data-reveal="up">
+            <h2>
+              Everything for <em>every paw.</em>
+            </h2>
+          </div>
+          <div className="category-grid">
+            {categories.map((category, index) => (
+              <Link
+                className="category-card"
+                data-reveal={index % 2 === 0 ? "left" : "right"}
+                href={category.href}
+                key={category.title}
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
+                <div className="category-image">
+                  <div className="category-image-photo">
+                    <Image
+                      src={category.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 25vw"
+                      style={{ objectPosition: category.imagePosition }}
+                    />
+                  </div>
+                  <span className="category-number">{category.number}</span>
+                </div>
+                <div className="category-copy">
+                  <div>
+                    <h3>{category.title}</h3>
+                    <p>{category.description}</p>
+                  </div>
+                  <span className="button button-primary category-cta">
+                    {category.cta}
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="story-banner offer-banner">
+          <div className="offer-content" data-reveal="left">
+            <p className="eyebrow">A LITTLE THANK-YOU FROM GS PET STORE</p>
+            <div className="offer-grid">
+              <article className="offer-card" data-reveal="up">
+                <p>FIRST IN-STORE VISIT</p>
+                <h2>
+                  Save <em>15%.</em>
+                </h2>
+              </article>
+              <article className="offer-card" data-reveal="scale">
+                <p>PRIVATE FEEDBACK</p>
+                <h2>
+                  Save <em>20%.</em>
+                </h2>
+                <p className="offer-when">Next in-store visit</p>
+              </article>
+            </div>
+            <p className="offer-terms">
+              In-store offers. Ask our team for details.
+            </p>
+          </div>
+          <Link
+            className="button button-light"
+            data-reveal="right"
+            href="/contact"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Plan your visit <span aria-hidden="true">↗</span>
+          </Link>
+        </section>
+
+        <section className="why-choose-section">
+          <div className="section-heading" data-reveal="left">
+            <p className="eyebrow">A LITTLE MORE ABOUT US</p>
+            <h2>
+              Why Choose <em>GS Pet Store?</em>
+            </h2>
+          </div>
+          <aside
+            className="google-rating"
+            aria-label="Google five-star rating"
+            data-reveal="scale"
           >
-            Documentation
-          </a>
-        </div>
+            <span className="google-wordmark" aria-label="Google">
+              <span>G</span>
+              <span>o</span>
+              <span>o</span>
+              <span>g</span>
+              <span>l</span>
+              <span>e</span>
+            </span>
+            <span className="google-score">5.0</span>
+            <span className="google-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </span>
+            <span className="google-caption">Customer rating</span>
+          </aside>
+          <div className="why-choose-intro" data-reveal="right">
+            <p className="why-post-label">OUR STORY</p>
+            <h3>More than 15 years of care for pets and their people.</h3>
+            <p>
+              Led by owner Krishan Kumar in Chandigarh, GS Pet Store brings
+              together pets, food and accessories, with our kennel farm at the
+              heart of what we do.
+            </p>
+            <p className="why-choose-offerings">
+              Pets <span aria-hidden="true">·</span> Food{" "}
+              <span aria-hidden="true">·</span> Accessories{" "}
+              <span aria-hidden="true">·</span> Kennel farm
+            </p>
+          </div>
+        </section>
+
+        <Testimonials />
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }

@@ -1,4 +1,6 @@
+
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import ScrollRevealObserver from "./components/ScrollRevealObserver";
 import "./globals.css";
 
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId="GTM-NW3XRNZK" />
       <body>
         <ScrollRevealObserver />
         {children}

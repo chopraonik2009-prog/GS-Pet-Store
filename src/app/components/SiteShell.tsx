@@ -35,6 +35,7 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
+          <Link href="/about">About Us</Link>
           <Link href="/contact">Contact Us</Link>
         </nav>
         <div className="header-actions">

@@ -3,6 +3,51 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "./components/SiteShell";
 import { Testimonials } from "./components/Testimonials";
 
+export const metadata = {
+  alternates: {
+    canonical: "https://gspetstore.com/",
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness", "PetStore"],
+      "@id": "https://gspetstore.com/#organization",
+      name: "GS Pet Store",
+      url: "https://gspetstore.com/",
+      telephone: "+91 78143 41311",
+      email: "gspetstore000@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "Shop No. 25, AKS Colony, near Punjab and Sind Bank, Patiala Road",
+        addressLocality: "Zirakpur",
+        addressRegion: "Punjab",
+        postalCode: "140603",
+        addressCountry: "IN",
+      },
+      sameAs: ["https://www.instagram.com/gspetstore_/"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gspetstore.com/#website",
+      url: "https://gspetstore.com/",
+      name: "GS Pet Store",
+      publisher: { "@id": "https://gspetstore.com/#organization" },
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gspetstore.com/#webpage",
+      url: "https://gspetstore.com/",
+      name: "GS Pet Store & Kennel Chandigarh",
+      isPartOf: { "@id": "https://gspetstore.com/#website" },
+      about: { "@id": "https://gspetstore.com/#organization" },
+    },
+  ],
+};
+
 const categories = [
   {
     title: "Dogs",
@@ -45,6 +90,10 @@ const categories = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <SiteHeader />
       <main>
         <section className="hero">

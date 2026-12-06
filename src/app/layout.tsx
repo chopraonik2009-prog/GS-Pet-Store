@@ -3,6 +3,7 @@ import ScrollRevealObserver from "./components/ScrollRevealObserver";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gspetstore.com"),
   title: "GS Pet Store & Kennel Chandigarh | Puppies, Kittens, Food & Accessories",
   description:
     "Explore puppies, kittens, pet food and accessories at GS Pet Store in Chandigarh. With 15 years of experience and our own kennel farm, we care for pets and their people.",

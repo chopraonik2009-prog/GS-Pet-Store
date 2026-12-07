@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
 import ScrollRevealObserver from "./components/ScrollRevealObserver";
+import WebMCPTools from "./components/WebMCPTools";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <GoogleTagManager gtmId="GTM-NW3XRNZK" />
       <body>
         <ScrollRevealObserver />
+        <WebMCPTools />
         {children}
       </body>
     </html>
